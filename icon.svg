@@ -1,6 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#faf5ee"/>
-<rect x="34" y="34" width="444" height="444" rx="96" fill="#b87555"/>
-<path d="M256 86 302 206 426 256 302 306 256 426 210 306 86 256 210 206Z" fill="#fff"/>
-<circle cx="256" cy="256" r="44" fill="#f4d9c8"/>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#29231f"/><stop offset="1" stop-color="#090a0b"/></linearGradient>
+ <linearGradient id="fur" x2="1" y2="1"><stop stop-color="#d6c9b8"/><stop offset=".42" stop-color="#6f706f"/><stop offset="1" stop-color="#24272a"/></linearGradient>
+ <linearGradient id="eye"><stop stop-color="#ffdf87"/><stop offset="1" stop-color="#e45b20"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<path d="M92 210 68 55 190 135 256 105 322 135 444 55 420 210 405 300 360 384 256 438 152 384 107 300Z" fill="#17191b" stroke="#8b7967" stroke-width="5"/>
+<path d="M112 202 91 91 190 157 256 128 322 157 421 91 400 202 375 290 338 358 256 405 174 358 137 290Z" fill="url(#fur)"/>
+<path d="M190 157 224 220 192 245 140 226 119 188Z" fill="#24272a"/>
+<path d="M322 157 288 220 320 245 372 226 393 188Z" fill="#24272a"/>
+<path d="M151 226 225 214 252 245 213 270 151 253Z" fill="#080b0d"/>
+<path d="M361 226 287 214 260 245 299 270 361 253Z" fill="#080b0d"/>
+<path d="M160 235 214 231 239 247 208 257Z" fill="url(#eye)" filter="url(#glow)"/>
+<path d="M352 235 298 231 273 247 304 257Z" fill="url(#eye)" filter="url(#glow)"/>
+<path d="M256 229 229 283 256 313 283 283Z" fill="#26292b" stroke="#b8aa98" stroke-width="3"/>
+<path d="M229 283 256 313 283 283 300 326 256 351 212 326Z" fill="#d0c4b5"/>
+<path d="M237 318 256 329 275 318 270 340 256 347 242 340Z" fill="#17191b"/>
+<path d="M112 269 174 344 205 371 174 358 137 323Z M400 269 338 344 307 371 338 358 375 323Z" fill="none" stroke="#9c8b78" stroke-width="5" opacity=".7"/>
+<path d="M256 375 220 397 256 412 292 397Z" fill="#b87555"/>
+<path d="M88 430H424" stroke="#b87555" stroke-width="2" opacity=".8"/>
+<text x="256" y="480" text-anchor="middle" font-family="Arial,sans-serif" font-size="46" font-weight="800" letter-spacing="9" fill="#f3e8d9">RIX</text>
 </svg>
