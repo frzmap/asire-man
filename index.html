@@ -59,7 +59,7 @@ button,input,textarea,select{font-family:'Vazirmatn',Tahoma,sans-serif}
 .money-launcher .money-icon{font-size:30px;line-height:1}.money-launcher small{font-size:11px;font-weight:500;color:#827b8c}
 .money-panel[hidden]{display:none!important}.project-form{display:grid;grid-template-columns:1fr 1fr;gap:8px}.project-form .field{margin:5px 0 10px}.project-form .wide{grid-column:1/-1}.project-card{border:1px solid #e9e3db;border-radius:16px;padding:14px;margin:12px 0;background:#fffefa}.project-step{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #f0ebe4}.project-step:last-child{border-bottom:0}.project-step .grow{flex:1;min-width:0}.project-step small{display:block;color:#817b8b;margin-top:3px}.project-step .step-amount{font-weight:800;color:#5143a4;white-space:nowrap;direction:ltr}.project-total{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0;color:#5143a4;font-weight:700;font-size:13px}
 @media(max-width:520px){.project-form{grid-template-columns:1fr}.project-form .wide{grid-column:auto}.money-launcher{min-height:100px}}
-</style>
+.money-idle{min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#817b8b;gap:12px;padding:24px}.money-idle[hidden]{display:none!important}.money-dollar-art{width:min(220px,58vw);height:auto;filter:drop-shadow(0 12px 22px #5143a422)}.money-idle p{margin:0;font-size:13px}.money-launcher.active{border:2px solid #7768dc;background:#f4f1ff}.compound-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.compound-head h2{margin-bottom:5px}.compound-head p{margin-top:0}.new-compound-form{background:#f8f6ff;border:1px solid #e8e2ff;border-radius:16px;padding:14px;margin:14px 0}.new-compound-form[hidden]{display:none!important}.new-compound-form h3{font-size:15px;margin:0 0 10px;color:#5143a4}.project-card{overflow:hidden}.project-accordion{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;text-align:right;border:0;background:transparent;color:#39334b;padding:4px;font:inherit;cursor:pointer}.project-accordion small{display:block;color:#817b8b;font-size:12px;margin-top:5px}.project-chevron{font-size:23px;color:#6253d1}.project-detail{border-top:1px solid #eee8df;margin-top:12px;padding-top:10px}.project-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.project-step{flex-wrap:wrap}.project-step .grow{flex:1 1 180px}.project-step small{line-height:1.8}.project-total{line-height:1.9}@media(max-width:520px){.compound-head{align-items:flex-start;flex-direction:column}.compound-head .btn{width:100%}.project-step .btn{padding:7px 10px}}</style>
 </head>
 <body><main class="shell">
 <header class="top"><div><div class="brand">✦ مسیر من</div><div class="sub">فضای شخصی برای ساختن روزهای بهتر</div></div><div class="pill" id="today"></div></header>
@@ -80,10 +80,14 @@ button,input,textarea,select{font-family:'Vazirmatn',Tahoma,sans-serif}
 </section>
 <section id="moneyView" class="view">
 <div class="money-launchers" aria-label="انتخاب بخش مالی">
-<button type="button" class="money-launcher active" id="moneyTabEntries" aria-pressed="true" onclick="showMoneyTab('entries')"><span class="money-icon" aria-hidden="true">💳</span><span>دخل و خرج</span><small>ثبت درآمد و هزینه‌ها</small></button>
-<button type="button" class="money-launcher" id="moneyTabCompound" aria-pressed="false" onclick="showMoneyTab('compound')"><span class="money-icon" aria-hidden="true">📈</span><span>سود مرکب</span><small>پروژه‌ها و گام‌های مالی</small></button>
+<button type="button" class="money-launcher" id="moneyTabEntries" aria-pressed="false" onclick="showMoneyTab('entries')"><span class="money-icon" aria-hidden="true">💳</span><span>دخل و خرج</span><small>ثبت درآمد و هزینه‌ها</small></button>
+<button type="button" class="money-launcher" id="moneyTabCompound" aria-pressed="false" onclick="showMoneyTab('compound')"><span class="money-icon" aria-hidden="true">📈</span><span>سود مرکب</span><small>ساخت و مدیریت گام‌تیک‌ها</small></button>
 </div>
-<div id="moneyEntriesPanel" class="money-panel">
+<div id="moneyIdle" class="money-idle" aria-label="بخش مالی">
+<svg viewBox="0 0 220 220" role="img" aria-label="علامت دلار" class="money-dollar-art"><defs><linearGradient id="dollarGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8878ee"/><stop offset="1" stop-color="#5143a4"/></linearGradient></defs><circle cx="110" cy="110" r="94" fill="#f0edff"/><circle cx="110" cy="110" r="76" fill="url(#dollarGradient)"/><path d="M110 57v106M139 79c-7-10-17-15-30-15-17 0-28 9-28 22 0 14 12 19 29 24 18 5 31 11 31 26 0 15-13 25-32 25-15 0-28-6-37-17" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>
+<p>برای شروع، یکی از بخش‌های مالی را انتخاب کن.</p>
+</div>
+<div id="moneyEntriesPanel" class="money-panel" hidden>
 <div class="card"><h2>ثبت تراکنش</h2><p class="muted">خریدها و هزینه‌ها را به‌عنوان خرج، و پول‌های دریافتی را به‌عنوان درآمد ثبت کن.</p>
 <div class="row"><select id="moneyType" class="field"><option value="expense">خرج / خرید</option><option value="income">درآمد / واریزی</option></select><input id="moneyAmount" type="text" inputmode="decimal" class="field" placeholder="مبلغ را به فارسی یا انگلیسی وارد کن"></div>
 <input id="moneyTitle" class="field" placeholder="برای چه چیزی؟ مثلاً خرید روزانه یا حقوق">
@@ -91,32 +95,22 @@ button,input,textarea,select{font-family:'Vazirmatn',Tahoma,sans-serif}
 <p class="muted">مبلغ‌ها با واحد پول دلخواه خودت ثبت می‌شوند؛ فقط همه تراکنش‌ها را با یک واحد وارد کن.</p></div>
 <div class="card"><h2>خلاصه دخل‌وخرج</h2><div class="summary-grid"><div class="summary-box"><b id="moneyIncome">۰</b><span>مجموع درآمد</span></div><div class="summary-box"><b id="moneyExpense">۰</b><span>مجموع هزینه</span></div><div class="summary-box"><b id="moneyBalance">۰</b><span>مانده</span></div></div><p class="muted" id="moneyTodaySummary"></p></div>
 <div class="card"><h2>تراکنش‌های اخیر</h2><div id="moneyEntries"></div></div>
-
 </div>
 <div id="moneyCompoundPanel" class="money-panel" hidden>
 <div class="card">
-<h2>پروژه‌های سود مرکب من</h2>
-<p class="muted">برای هر هدف مالی یک پروژه بساز و گام‌های دلخواهت را با مبلغ‌های متفاوت اضافه کن. هر گام را پس از تحقق تیک بزن.</p>
+<div class="compound-head"><div><h2>گام‌تیک‌های من</h2><p class="muted">یک گام‌تیک بساز یا برای دیدن جزئیات، یکی از پروژه‌ها را انتخاب کن.</p></div><button class="btn" type="button" onclick="toggleNewCompoundForm()">+ گام‌تیک جدید</button></div>
+<div id="newCompoundForm" class="new-compound-form" hidden>
+<h3>ساخت گام‌تیک جدید</h3>
 <div class="project-form">
-<div class="wide"><label for="projectName">نام پروژه</label><input id="projectName" class="field" placeholder="مثلاً هدف سرمایه‌گذاری اول"></div>
-<div><label for="projectCapital">سرمایه شروع (اختیاری)</label><input id="projectCapital" class="field" inputmode="decimal" placeholder="مثلاً ۱۰۰۰"></div>
-<div class="wide"><button class="btn" onclick="createCompoundProject()">+ ساخت و ذخیره پروژه</button></div>
+<div class="wide"><label for="projectName">نام گام‌تیک</label><input id="projectName" class="field" placeholder="مثلاً برنامه رشد سرمایه"></div>
+<div><label for="projectCapital">سرمایه اولیه</label><input id="projectCapital" class="field" inputmode="decimal" placeholder="مثلاً ۱۰۰۰"></div>
+<div><label for="projectRate">درصد سود هر گام</label><input id="projectRate" class="field" inputmode="decimal" placeholder="مثلاً ۲"></div>
+<div><label for="projectStepCount">تعداد گام‌ها</label><input id="projectStepCount" class="field" type="number" min="1" max="500" step="1" placeholder="مثلاً ۳۰"></div>
+<div class="wide"><button class="btn" onclick="createCompoundProject()">ساخت و ذخیره گام‌تیک</button><button class="btn secondary" type="button" onclick="toggleNewCompoundForm(false)">انصراف</button></div>
 </div>
-<div id="compoundProjects"><div class="empty">هنوز پروژه‌ای نساخته‌ای.</div></div>
 </div>
-<div class="card compound-card">
-<h2>سود مرکب و گام‌تیک</h2>
-<p class="muted">سرمایه اولیه، درصد سود هر گام و تعداد گام‌ها را وارد کن. بعد از تحقق سود هر مرحله، تیک آن را بزن تا پیشرفتت ثبت شود.</p>
-<div class="compound-inputs">
-<label for="compoundCapital">سرمایه اولیه (دلار)</label><input id="compoundCapital" class="field" type="text" inputmode="decimal" placeholder="مثلاً ۱۰۰۰">
-<label for="compoundRate">درصد سود هر گام (%)</label><input id="compoundRate" class="field" type="text" inputmode="decimal" placeholder="مثلاً ۲">
-<label for="compoundSteps">تعداد گام‌ها</label><input id="compoundSteps" class="field" type="number" min="1" max="500" step="1" placeholder="مثلاً ۳۰">
-<div class="actions"><button class="btn" onclick="calculateCompoundPlan()">محاسبه سود مرکب</button><button class="btn secondary" onclick="resetCompoundChecks()">شروع دوباره تیک‌ها</button></div>
-<p class="muted">هر گام می‌تواند یک روز، هفته یا هر بازه‌ای باشد که خودت تعیین می‌کنی. درصد را برای همان بازه وارد کن.</p>
+<div id="compoundProjects" class="compound-project-list"><div class="empty">هنوز گام‌تیکی نساخته‌ای.</div></div>
 </div>
-<div id="compoundOutput"><div class="empty">برای ساخت جدول سود مرکب، سه مقدار بالا را وارد و محاسبه را بزن.</div></div>
-</div>
-
 </div>
 </section>
 <section id="reportsView" class="view"><div class="card"><h2>گزارش‌های مسیر من</h2><p class="muted">بازه و بخشی را که می‌خواهی بررسی کنی انتخاب کن.</p><label>بازه گزارش</label><select id="reportPeriod" class="field"><option value="day">روزانه</option><option value="week">هفتگی</option><option value="month">ماهانه</option></select><label>تاریخ مبنا</label><input id="reportDate" type="text" class="field jalali-date" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۱"><label>بخش موردنظر</label><select id="reportSection" class="field"><option value="all">نمای کلی همه بخش‌ها</option><option value="tasks">کارها</option><option value="goals">هدف‌ها</option><option value="habits">عادت‌ها</option><option value="time">مدیریت زمان</option><option value="money">دخل‌وخرج</option><option value="journal">یادداشت روزانه</option></select><button class="btn" onclick="generateReport()">نمایش گزارش</button></div><div class="card"><h2 id="reportTitle">گزارش شما</h2><div id="reportOutput" class="empty">برای دیدن گزارش، بازه و بخش موردنظرت را انتخاب کن.</div></div></section><section id="ideasView" class="view"><div class="card"><h2>ثبت ایده‌های جدید و لحظه‌ای</h2><p class="muted">هر فکری که به ذهنت رسید همین‌جا ثبت کن؛ لازم نیست کامل یا آماده اجرا باشد.</p><label for="ideaTitle">عنوان کوتاه ایده</label><input id="ideaTitle" class="field" placeholder="مثلاً یک راه تازه برای..."><label for="ideaText">شرح ایده</label><textarea id="ideaText" class="field note" placeholder="ایده‌ات را همین‌طور که به ذهنت رسیده بنویس..."></textarea><button class="btn" onclick="addIdea()">+ ثبت ایده</button></div><div class="card"><h2>دفتر ایده‌ها</h2><div id="ideasList"></div></div></section><section id="journalView" class="view"><div class="card"><h2>دفتر شخصی</h2><p class="muted">یادداشت روزانه، ایده‌ها و شروع دوباره را از اینجا باز کن.</p><div class="actions"><button class="btn secondary" onclick="showTab('ideasView')">دفتر ایده‌ها</button><button class="btn secondary" onclick="showTab('mindView')">انگیزه و شروع</button><button class="btn secondary" onclick="showTab('settingsView')">پشتیبان‌گیری و تنظیمات</button></div></div><div class="card"><h2>ثبت حال و روز</h2><label>امروز چه حالی داری؟</label><select id="mood" class="field"><option>😊 خوب</option><option>😐 معمولی</option><option>😔 خسته</option><option>😟 مضطرب</option><option>🤩 پرانرژی</option></select><label>چه چیزی امروز خوب پیش رفت؟</label><textarea id="journalGood" class="field note"></textarea><label>فردا دوست داری چه کاری انجام بدهی؟</label><textarea id="journalNext" class="field note"></textarea><button class="btn" onclick="saveJournal()">ذخیره نوشته امروز</button></div><div class="card"><h2>نوشته‌های قبلی</h2><div id="journalList"></div></div></section>
@@ -189,13 +183,55 @@ function deleteTimeEntry(id){db.timeEntries=db.timeEntries.filter(x=>x.id!==id);
 function editTimeEntry(id){let x=db.timeEntries.find(v=>v.id===id);if(!x)return;let v=prompt('عنوان فعالیت را ویرایش کن:',x.activity);if(v===null)return;v=v.trim();if(!v){alert('عنوان فعالیت نمی‌تواند خالی باشد.');return}x.activity=v;save()}
 function cleanCompoundPlan(p){if(!p||typeof p!=='object')return null;let capital=Number(p.capital),rate=Number(p.rate),steps=Number(p.steps);if(!Number.isFinite(capital)||capital<=0||capital>1e9||!Number.isFinite(rate)||rate<=-100||rate>1000||!Number.isInteger(steps)||steps<1||steps>500)return null;let checks=Array.isArray(p.checks)?p.checks.slice(0,steps).map(v=>v&&typeof v==='object'?{done:!!v.done,checkedAt:typeof v.checkedAt==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v.checkedAt)?v.checkedAt:null}:{done:!!v,checkedAt:null}):[];while(checks.length<steps)checks.push({done:false,checkedAt:null});return{capital,rate,steps,checks,updatedAt:typeof p.updatedAt==='string'?p.updatedAt:''}}
 
-function cleanCompoundProjects(items){if(!Array.isArray(items))return[];return items.slice(0,100).filter(p=>p&&typeof p==='object').map((p,i)=>({id:Number.isSafeInteger(Number(p.id))&&Number(p.id)>0?Number(p.id):Date.now()+i,name:String(p.name||'پروژه بدون نام').slice(0,100),capital:Number.isFinite(Number(p.capital))&&Number(p.capital)>0?Number(p.capital):0,createdAt:typeof p.createdAt==='string'?p.createdAt:'',steps:(Array.isArray(p.steps)?p.steps:[]).slice(0,500).map((x,j)=>({id:Number.isSafeInteger(Number(x.id))&&Number(x.id)>0?Number(x.id):Date.now()+i*1000+j,title:String(x.title||('گام '+(j+1))).slice(0,100),amount:Number.isFinite(Number(x.amount))&&Number(x.amount)>0?Number(x.amount):0,done:!!x.done,checkedAt:typeof x.checkedAt==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.checkedAt)?x.checkedAt:null}))}))}
-function createCompoundProject(){let name=document.getElementById('projectName').value.trim(),raw=document.getElementById('projectCapital').value.trim(),capital=raw?parseAmount(raw):0;if(!name){alert('برای پروژه یک نام وارد کن.');return}if(raw&&(!Number.isFinite(capital)||capital<=0||capital>1e9)){alert('سرمایه شروع باید عددی بیشتر از صفر باشد.');return}db.compoundProjects=db.compoundProjects||[];db.compoundProjects.unshift({id:Date.now(),name,capital,createdAt:new Date().toISOString(),steps:[]});document.getElementById('projectName').value='';document.getElementById('projectCapital').value='';save()}
-function addProjectStep(id){let p=(db.compoundProjects||[]).find(x=>x.id===id);if(!p)return;let title=document.getElementById('projectStepTitle'+id).value.trim(),amount=parseAmount(document.getElementById('projectStepAmount'+id).value);if(!title)title='گام '+(p.steps.length+1);if(!Number.isFinite(amount)||amount<=0||amount>1e9){alert('مبلغ این گام را به‌درستی وارد کن.');return}p.steps.push({id:Date.now()+p.steps.length,title,amount,done:false,checkedAt:null});save()}
+function cleanCompoundProjects(items){
+ if(!Array.isArray(items))return[];
+ return items.slice(0,100).filter(p=>p&&typeof p==='object').map((p,i)=>{
+  const capital=Number(p.capital),rate=Number(p.rate),stepCount=Number(p.stepCount);
+  const oldSteps=Array.isArray(p.steps)?p.steps:[];
+  const count=Number.isInteger(stepCount)&&stepCount>0?Math.min(500,stepCount):Math.max(1,oldSteps.length);
+  const safeRate=Number.isFinite(rate)&&rate>-100&&rate<=1000?rate:0;
+  return {id:Number.isSafeInteger(Number(p.id))&&Number(p.id)>0?Number(p.id):Date.now()+i,name:String(p.name||'گام‌تیک بدون نام').slice(0,100),capital:Number.isFinite(capital)&&capital>0?capital:0,rate:safeRate,stepCount:count,createdAt:typeof p.createdAt==='string'?p.createdAt:'',steps:Array.from({length:count},(_,j)=>{const x=oldSteps[j]||{};return{id:Number.isSafeInteger(Number(x.id))&&Number(x.id)>0?Number(x.id):Date.now()+i*1000+j,title:String(x.title||('گام '+(j+1))).slice(0,100),done:!!x.done,checkedAt:typeof x.checkedAt==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x.checkedAt)?x.checkedAt:null}})};
+ });
+}
+let openCompoundProjectId=null;
+function toggleNewCompoundForm(force){let f=document.getElementById('newCompoundForm');f.hidden=typeof force==='boolean'?!force:!f.hidden;if(!f.hidden)document.getElementById('projectName').focus()}
+function createCompoundProject(){
+ let name=document.getElementById('projectName').value.trim(),capital=parseAmount(document.getElementById('projectCapital').value),rate=parseCompoundRate(document.getElementById('projectRate').value),count=Number(document.getElementById('projectStepCount').value);
+ if(!name){alert('نام گام‌تیک را وارد کن.');return}
+ if(!Number.isFinite(capital)||capital<=0||capital>1e12){alert('سرمایه اولیه باید عددی بیشتر از صفر باشد.');return}
+ if(!Number.isFinite(rate)||rate<=-100||rate>1000){alert('درصد سود باید بیشتر از ۱۰۰- و حداکثر ۱۰۰۰ باشد.');return}
+ if(!Number.isInteger(count)||count<1||count>500){alert('تعداد گام‌ها باید عدد صحیح بین ۱ تا ۵۰۰ باشد.');return}
+ const id=Date.now();
+ db.compoundProjects=db.compoundProjects||[];
+ db.compoundProjects.unshift({id,name,capital,rate,stepCount:count,createdAt:new Date().toISOString(),steps:Array.from({length:count},(_,i)=>({id:id+i+1,title:'گام '+(i+1),done:false,checkedAt:null}))});
+ openCompoundProjectId=id;
+ ['projectName','projectCapital','projectRate','projectStepCount'].forEach(x=>document.getElementById(x).value='');
+ toggleNewCompoundForm(false);save();
+}
+function editCompoundProject(id){
+ let p=(db.compoundProjects||[]).find(x=>x.id===id);if(!p)return;
+ let name=prompt('نام گام‌تیک:',p.name);if(name===null)return;name=name.trim();if(!name){alert('نام نمی‌تواند خالی باشد.');return}
+ let capRaw=prompt('سرمایه اولیه:',String(p.capital));if(capRaw===null)return;let capital=parseAmount(capRaw);if(!Number.isFinite(capital)||capital<=0){alert('سرمایه اولیه معتبر نیست.');return}
+ let rateRaw=prompt('درصد سود هر گام:',String(p.rate));if(rateRaw===null)return;let rate=parseCompoundRate(rateRaw);if(!Number.isFinite(rate)||rate<=-100||rate>1000){alert('درصد سود معتبر نیست.');return}
+ let countRaw=prompt('تعداد گام‌ها (۱ تا ۵۰۰):',String(p.stepCount));if(countRaw===null)return;let count=Number(normalizeDigits(countRaw));if(!Number.isInteger(count)||count<1||count>500){alert('تعداد گام‌ها معتبر نیست.');return}
+ if(count!==p.stepCount&&!confirm('با تغییر تعداد گام‌ها، وضعیت تیک گام‌هایی که حذف می‌شوند از بین می‌رود. ادامه می‌دهی؟'))return;
+ const old=p.steps||[];p.name=name;p.capital=capital;p.rate=rate;p.stepCount=count;p.steps=Array.from({length:count},(_,i)=>old[i]||({id:Date.now()+i,title:'گام '+(i+1),done:false,checkedAt:null}));save();
+}
+function editProjectStep(projectId,stepId){let p=(db.compoundProjects||[]).find(x=>x.id===projectId),x=p&&p.steps.find(v=>v.id===stepId);if(!x)return;let title=prompt('عنوان این گام:',x.title);if(title===null)return;title=title.trim();if(!title){alert('عنوان گام نمی‌تواند خالی باشد.');return}x.title=title.slice(0,100);save()}
 function toggleProjectStep(projectId,stepId,checked){let p=(db.compoundProjects||[]).find(x=>x.id===projectId),x=p&&p.steps.find(v=>v.id===stepId);if(!x)return;x.done=!!checked;x.checkedAt=checked?todayKey():null;save()}
-function deleteProjectStep(projectId,stepId){let p=(db.compoundProjects||[]).find(x=>x.id===projectId);if(!p)return;if(!confirm('این گام حذف شود؟'))return;p.steps=p.steps.filter(x=>x.id!==stepId);save()}
-function deleteCompoundProject(id){if(!confirm('این پروژه و همه گام‌هایش حذف شود؟'))return;db.compoundProjects=(db.compoundProjects||[]).filter(x=>x.id!==id);save()}
-function renderCompoundProjects(){let out=document.getElementById('compoundProjects');if(!out)return;let ps=db.compoundProjects||[];out.innerHTML=ps.length?ps.map(p=>{let total=p.steps.reduce((n,x)=>n+x.amount,0),done=p.steps.filter(x=>x.done),earned=done.reduce((n,x)=>n+x.amount,0),pct=p.steps.length?Math.round(done.length/p.steps.length*100):0;return '<div class="project-card"><div class="item"><div class="grow"><b>'+esc(p.name)+'</b><small>'+p.steps.length+' گام · '+done.length+' گام محقق‌شده</small></div><button class="btn danger" onclick="deleteCompoundProject('+p.id+')">حذف پروژه</button></div>'+(p.capital?'<p class="muted">سرمایه شروع: '+compoundUSD(p.capital)+'</p>':'')+'<div class="project-total"><span>مجموع مبلغ گام‌ها: '+compoundUSD(total)+'</span><span>مبلغ محقق‌شده: '+compoundUSD(earned)+'</span></div><div class="progress"><i style="width:'+pct+'%"></i></div><div class="project-form" style="margin-top:12px"><div><label for="projectStepTitle'+p.id+'">عنوان گام</label><input id="projectStepTitle'+p.id+'" class="field" placeholder="مثلاً هدف اول"></div><div><label for="projectStepAmount'+p.id+'">مبلغ این گام</label><input id="projectStepAmount'+p.id+'" class="field" inputmode="decimal" placeholder="مثلاً ۱۵۰"></div><div class="wide"><button class="btn secondary" onclick="addProjectStep('+p.id+')">+ افزودن گام به پروژه</button></div></div>'+(p.steps.length?p.steps.map(x=>'<div class="project-step"><input class="check" type="checkbox" '+(x.done?'checked':'')+' onchange="toggleProjectStep('+p.id+','+x.id+',this.checked)"><div class="grow"><b>'+esc(x.title)+'</b><small>'+(x.done?'محقق‌شده'+(x.checkedAt?' · '+displayDate(x.checkedAt):''):'در انتظار تحقق')+'</small></div><span class="step-amount">'+compoundUSD(x.amount)+'</span><button class="btn danger" onclick="deleteProjectStep('+p.id+','+x.id+')" aria-label="حذف گام">×</button></div>').join(''):'<div class="empty">هنوز گامی به این پروژه اضافه نشده است.</div>')+'</div>'}).join(''):'<div class="empty">هنوز پروژه‌ای نساخته‌ای. نام پروژه را وارد کن و دکمه ساخت را بزن.</div>'}
+function deleteCompoundProject(id){if(!confirm('این گام‌تیک و تمام وضعیت‌های آن حذف شود؟'))return;db.compoundProjects=(db.compoundProjects||[]).filter(x=>x.id!==id);if(openCompoundProjectId===id)openCompoundProjectId=null;save()}
+function renderCompoundProjects(){
+ let out=document.getElementById('compoundProjects');if(!out)return;
+ let ps=db.compoundProjects||[];
+ out.innerHTML=ps.length?ps.map(p=>{
+  const isOpen=openCompoundProjectId===p.id;
+  let balance=p.capital,totalProfit=0,doneCount=0,rows='';
+  const steps=p.steps||[];
+  steps.forEach((x,i)=>{let profit=balance*p.rate/100;balance+=profit;totalProfit+=profit;if(x.done)doneCount++;rows+='<div class="project-step"><input class="check" type="checkbox" '+(x.done?'checked':'')+' onchange="toggleProjectStep('+p.id+','+x.id+',this.checked)" aria-label="ثبت تحقق '+esc(x.title)+'"><div class="grow"><b>'+esc(x.title)+'</b><small>'+(x.done?'محقق‌شده'+(x.checkedAt?' · '+displayDate(x.checkedAt):''):'در انتظار تحقق')+' · سود محاسباتی: '+compoundUSD(profit)+' · موجودی پس از گام: '+compoundUSD(balance)+'</small></div><button class="btn secondary" onclick="editProjectStep('+p.id+','+x.id+')" aria-label="ویرایش عنوان گام">ویرایش</button></div>'});
+  const pct=steps.length?Math.round(doneCount/steps.length*100):0;
+  return '<article class="project-card '+(isOpen?'expanded':'')+'"><button class="project-accordion" type="button" aria-expanded="'+isOpen+'" onclick="openCompoundProjectId='+(isOpen?'null':p.id)+';renderCompoundProjects()"><span><b>'+esc(p.name)+'</b><small>'+formatAmount(steps.length)+' گام · '+formatAmount(doneCount)+' تحقق‌یافته</small></span><span class="project-chevron">'+(isOpen?'⌃':'⌄')+'</span></button>'+(isOpen?'<div class="project-detail"><div class="project-actions"><button class="btn secondary" onclick="editCompoundProject('+p.id+')">ویرایش مشخصات پروژه</button><button class="btn danger" onclick="deleteCompoundProject('+p.id+')">حذف پروژه</button></div><div class="project-total"><span>سرمایه اولیه: '+compoundUSD(p.capital)+'</span><span>سود کل در صورت تحقق همه گام‌ها: '+compoundUSD(totalProfit)+'</span><span>موجودی نهایی محاسباتی: '+compoundUSD(balance)+'</span></div><div class="project-total"><span>درصد هر گام: '+formatAmount(p.rate)+'٪</span><span>پیشرفت تحقق: '+pct+'٪</span></div><div class="progress"><i style="width:'+pct+'%"></i></div>'+rows+'<p class="muted compound-note">مبالغ جدول بر اساس سرمایه گام قبل و درصد ثابت این پروژه محاسبه شده‌اند. تیک‌ها فقط ثبت تأیید دستی تحقق هستند و محاسبه به‌معنای سود واقعی یا تضمین‌شده نیست.</p></div>':'')+'</article>';
+ }).join(''):'<div class="empty">هنوز گام‌تیکی نساخته‌ای. از دکمه «گام‌تیک جدید» شروع کن.</div>';
+}
 function parseCompoundRate(v){let x=normalizeDigits(v).replace(/[٬,\s]/g,'').replace(/٫/g,'.');if(!/^-?\d+(\.\d+)?$/.test(x))return NaN;return Number(x)}
 function compoundUSD(n){if(!Number.isFinite(n))return '—';return '$ '+new Intl.NumberFormat('fa-IR',{maximumFractionDigits:2}).format(n)}
 function calculateCompoundPlan(){let capital=parseAmount(document.getElementById('compoundCapital').value),rate=parseCompoundRate(document.getElementById('compoundRate').value),steps=Number(document.getElementById('compoundSteps').value);if(!Number.isFinite(capital)||capital<=0||capital>1e9){alert('سرمایه اولیه را به دلار و بیشتر از صفر وارد کن.');return}if(!Number.isFinite(rate)||rate<=-100||rate>1000){alert('درصد سود باید بیشتر از منفی ۱۰۰ و حداکثر ۱۰۰۰ باشد. برای ضرر هم می‌توانی درصد منفی وارد کنی.');return}if(!Number.isInteger(steps)||steps<1||steps>500){alert('تعداد گام‌ها باید عدد صحیح بین ۱ تا ۵۰۰ باشد.');return}let old=db.compoundPlan;if(old&&old.checks.some(x=>x.done)&&(!confirm('با محاسبه برنامه جدید، تیک‌های برنامه قبلی پاک می‌شوند. ادامه می‌دهی؟')))return;db.compoundPlan={capital,rate,steps,checks:Array.from({length:steps},()=>({done:false,checkedAt:null})),updatedAt:new Date().toISOString()};if(!save())return;document.getElementById('compoundOutput').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -215,13 +251,14 @@ function resetMind(){document.querySelectorAll('#mindView input[type=checkbox]')
 function todayKey(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showMoneyTab(which){
- const entries=which!=='compound';
+ const entries=which==='entries',compound=which==='compound',idle=!entries&&!compound;
  document.getElementById('moneyEntriesPanel').hidden=!entries;
- document.getElementById('moneyCompoundPanel').hidden=entries;
+ document.getElementById('moneyCompoundPanel').hidden=!compound;
+ document.getElementById('moneyIdle').hidden=!idle;
  document.getElementById('moneyTabEntries').classList.toggle('active',entries);
- document.getElementById('moneyTabCompound').classList.toggle('active',!entries);
+ document.getElementById('moneyTabCompound').classList.toggle('active',compound);
  document.getElementById('moneyTabEntries').setAttribute('aria-pressed',String(entries));
- document.getElementById('moneyTabCompound').setAttribute('aria-pressed',String(!entries));
+ document.getElementById('moneyTabCompound').setAttribute('aria-pressed',String(compound));
 }
 function showTab(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id||(['goalsView','habitsView'].includes(id)&&x.dataset.tab==='tasksView')||(id==='focusView'&&x.dataset.tab==='timeView')||(['ideasView','mindView','settingsView'].includes(id)&&x.dataset.tab==='journalView')));window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
@@ -270,6 +307,6 @@ function persistTimer(){try{localStorage.setItem('masireman-focus',JSON.stringif
 function startTimer(){if(timer)return;if(!timerEndsAt)timerEndsAt=Date.now()+remaining*1000;document.getElementById('timerStatus').textContent='در حال تمرکز...';persistTimer();timer=setInterval(()=>{remaining=Math.max(0,Math.ceil((timerEndsAt-Date.now())/1000));drawClock();if(remaining%5===0||remaining===0)persistTimer();if(remaining<=0){pauseTimer();remaining=0;drawClock();document.getElementById('timerStatus').textContent='آفرین! زمان تمرکز تمام شد.';if(navigator.vibrate)navigator.vibrate([200,100,200])}},1000)}
 function pauseTimer(){if(timer){remaining=Math.max(0,Math.ceil((timerEndsAt-Date.now())/1000));clearInterval(timer);timer=null}timerEndsAt=null;persistTimer();document.getElementById('timerStatus').textContent='موقتاً متوقف شد.'}
 function resetTimer(){pauseTimer();remaining=1500;timerEndsAt=null;persistTimer();drawClock();document.getElementById('timerStatus').textContent='آماده‌ای؟ یک کار را انتخاب کن.'}
-document.getElementById('taskDate').value=toJalali(todayKey());document.getElementById('timeDate').value=toJalali(todayKey());document.getElementById('moneyDate').value=toJalali(todayKey());let d=new Date();document.getElementById('today').textContent=new Intl.DateTimeFormat('fa-IR',{weekday:'long',day:'numeric',month:'long'}).format(d);setupJalaliDates();['taskDate','goalDate','timeDate','moneyDate','reportDate'].forEach(id=>{let e=document.getElementById(id);if(e)e.value=toJalali(todayKey())});try{let savedTimer=JSON.parse(localStorage.getItem('masireman-focus')||'null');if(savedTimer&&Number.isFinite(savedTimer.remaining)){remaining=Math.max(0,Math.min(1500,Math.ceil(savedTimer.remaining)));if(savedTimer.endsAt&&savedTimer.endsAt>Date.now()){timerEndsAt=savedTimer.endsAt;remaining=Math.ceil((timerEndsAt-Date.now())/1000);startTimer()}else if(savedTimer.endsAt||savedTimer.remaining<=0){remaining=0;try{localStorage.removeItem('masireman-focus')}catch(e){}}}}catch(e){}drawClock();render();setMotivation();setInterval(setMotivation,60000);
+document.getElementById('taskDate').value=toJalali(todayKey());document.getElementById('timeDate').value=toJalali(todayKey());document.getElementById('moneyDate').value=toJalali(todayKey());let d=new Date();showMoneyTab('none');document.getElementById('today').textContent=new Intl.DateTimeFormat('fa-IR',{weekday:'long',day:'numeric',month:'long'}).format(d);setupJalaliDates();['taskDate','goalDate','timeDate','moneyDate','reportDate'].forEach(id=>{let e=document.getElementById(id);if(e)e.value=toJalali(todayKey())});try{let savedTimer=JSON.parse(localStorage.getItem('masireman-focus')||'null');if(savedTimer&&Number.isFinite(savedTimer.remaining)){remaining=Math.max(0,Math.min(1500,Math.ceil(savedTimer.remaining)));if(savedTimer.endsAt&&savedTimer.endsAt>Date.now()){timerEndsAt=savedTimer.endsAt;remaining=Math.ceil((timerEndsAt-Date.now())/1000);startTimer()}else if(savedTimer.endsAt||savedTimer.remaining<=0){remaining=0;try{localStorage.removeItem('masireman-focus')}catch(e){}}}}catch(e){}drawClock();render();setMotivation();setInterval(setMotivation,60000);
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
