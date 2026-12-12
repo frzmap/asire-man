@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t">
+<title id="t">RIX — fiery lettering</title>
+<defs>
+ <linearGradient id="fire" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff9b0"/><stop offset=".18" stop-color="#ffd34d"/><stop offset=".42" stop-color="#ff8117"/><stop offset=".7" stop-color="#e52b08"/><stop offset="1" stop-color="#450704"/></linearGradient>
+ <filter id="flame" x="-30%" y="-50%" width="160%" height="210%">
+  <feTurbulence type="fractalNoise" baseFrequency=".018 .055" numOctaves="3" seed="12" result="noise"/>
+  <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+  <feGaussianBlur stdDeviation="1.1" in="rough" result="soft"/>
+  <feMerge><feMergeNode in="soft"/><feMergeNode in="rough"/></feMerge>
+ </filter>
+ <filter id="glow" x="-50%" y="-70%" width="200%" height="240%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <clipPath id="letters"><text x="380" y="224" text-anchor="middle" font-family="Georgia,serif" font-size="218" font-weight="900" letter-spacing="10">RIX</text></clipPath>
+</defs>
+<g filter="url(#glow)" opacity=".8" fill="#ff4b08"><text x="380" y="224" text-anchor="middle" font-family="Georgia,serif" font-size="218" font-weight="900" letter-spacing="10">RIX</text></g>
+<g filter="url(#flame)">
+ <path fill="#ff5b08" d="M92 177 Q70 105 111 45 Q105 106 151 121 Q140 65 183 15 Q173 103 220 132 Q213 74 251 37 Q245 117 285 139 Q279 77 319 20 Q306 112 356 139 Q353 72 399 5 Q388 109 433 137 Q431 73 477 31 Q460 112 513 137 Q506 73 552 12 Q544 111 588 137 Q584 75 629 37 Q619 118 669 137 Q665 91 704 55 Q687 139 673 177Z"/>
+ <path fill="#ffb52e" d="M120 167 Q111 108 146 76 Q136 127 180 145 Q174 91 208 58 Q198 128 242 149 Q238 96 272 67 Q266 132 310 150 Q307 95 344 55 Q333 133 379 151 Q376 91 415 48 Q406 131 451 150 Q450 93 489 62 Q480 133 526 151 Q523 98 560 59 Q552 135 597 151 Q594 105 631 79 Q625 137 654 166Z"/>
+</g>
+<g clip-path="url(#letters)">
+ <rect x="35" y="40" width="690" height="210" fill="url(#fire)"/>
+ <rect x="35" y="40" width="690" height="210" filter="url(#flame)" fill="#ffad20" opacity=".35"/>
+ <path d="M30 90L730 210M20 130L720 250M40 65L700 190" stroke="#fff4a5" stroke-width="5" opacity=".48"/>
+</g>
+<text x="380" y="224" text-anchor="middle" font-family="Georgia,serif" font-size="218" font-weight="900" letter-spacing="10" fill="none" stroke="#ff9a27" stroke-width="2">RIX</text>
+</svg>
