@@ -45,7 +45,13 @@ button,input,textarea,select{font-family:'Vazirmatn',Tahoma,sans-serif}
 .tab{flex:0 0 auto;white-space:nowrap;background:#f4f1eb;border:1px solid #e8e1d8;color:#6c6678;border-radius:12px;padding:9px 13px;font-size:12px}
 .tab.active{background:#5143a4;border-color:#5143a4;color:white;box-shadow:0 6px 16px #5143a433}
 .shell{padding-bottom:115px}
-.compound-inputs{max-width:560px}.compound-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0 12px}.compound-metric{background:#f3f0ff;border:1px solid #e6e0ff;border-radius:14px;padding:13px;min-width:0}.compound-metric b{display:block;color:#5143a4;font-size:18px;direction:ltr;text-align:right;overflow-wrap:anywhere}.compound-metric span{display:block;color:#777386;font-size:12px;margin-top:5px}.compound-progress{margin:12px 0}.compound-table-wrap{overflow:auto;max-height:65vh;border:1px solid var(--line);border-radius:13px}.compound-table{border-collapse:collapse;width:100%;min-width:690px;font-size:12px;text-align:center}.compound-table th,.compound-table td{padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.compound-table thead{position:sticky;top:0;background:#f0edff;color:#5143a4;z-index:1}.compound-table tr:last-child td{border-bottom:0}.compound-done{background:#eaf7f0}.compound-check{display:inline-flex;align-items:center;gap:5px;color:#625b70;font-size:12px;cursor:pointer}.compound-check input{width:18px;height:18px;accent-color:#249b78}.compound-date{display:block;color:#249b78;font-size:10px}.compound-note{margin-top:13px;line-height:1.9}@media(max-width:520px){.compound-summary{grid-template-columns:1fr 1fr}.compound-metric b{font-size:15px}.compound-card{padding:15px}}</style>
+.compound-inputs{max-width:560px}.compound-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0 12px}.compound-metric{background:#f3f0ff;border:1px solid #e6e0ff;border-radius:14px;padding:13px;min-width:0}.compound-metric b{display:block;color:#5143a4;font-size:18px;direction:ltr;text-align:right;overflow-wrap:anywhere}.compound-metric span{display:block;color:#777386;font-size:12px;margin-top:5px}.compound-progress{margin:12px 0}.compound-table-wrap{overflow:auto;max-height:65vh;border:1px solid var(--line);border-radius:13px}.compound-table{border-collapse:collapse;width:100%;min-width:690px;font-size:12px;text-align:center}.compound-table th,.compound-table td{padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}.compound-table thead{position:sticky;top:0;background:#f0edff;color:#5143a4;z-index:1}.compound-table tr:last-child td{border-bottom:0}.compound-done{background:#eaf7f0}.compound-check{display:inline-flex;align-items:center;gap:5px;color:#625b70;font-size:12px;cursor:pointer}.compound-check input{width:18px;height:18px;accent-color:#249b78}.compound-date{display:block;color:#249b78;font-size:10px}.compound-note{margin-top:13px;line-height:1.9}@media(max-width:520px){.compound-summary{grid-template-columns:1fr 1fr}.compound-metric b{font-size:15px}.compound-card{padding:15px}}
+.money-subtabs{display:flex;gap:8px;padding:5px;margin:0 0 15px;background:#eeeaf5;border:1px solid #e8e1d8;border-radius:15px}
+.money-subtab{flex:1;border:0;border-radius:11px;padding:12px 10px;background:transparent;color:#716b7d;font:inherit;font-weight:700;cursor:pointer;transition:.18s}
+.money-subtab.active{background:#5143a4;color:#fff;box-shadow:0 4px 12px #5143a42b}
+.money-panel[hidden]{display:none!important}
+.money-panel{min-width:0}
+</style>
 </head>
 <body><main class="shell">
 <header class="top"><div><div class="brand">✦ مسیر من</div><div class="sub">فضای شخصی برای ساختن روزهای بهتر</div></div><div class="pill" id="today"></div></header>
@@ -65,6 +71,21 @@ button,input,textarea,select{font-family:'Vazirmatn',Tahoma,sans-serif}
 <div class="card"><h2>سوابق زمان</h2><div id="allTimeEntries"></div></div>
 </section>
 <section id="moneyView" class="view">
+<div class="money-subtabs" role="tablist" aria-label="بخش‌های مالی">
+<button type="button" class="money-subtab active" id="moneyTabEntries" role="tab" aria-selected="true" aria-controls="moneyEntriesPanel" onclick="showMoneyTab('entries')">دخل و خرج</button>
+<button type="button" class="money-subtab" id="moneyTabCompound" role="tab" aria-selected="false" aria-controls="moneyCompoundPanel" onclick="showMoneyTab('compound')">سود مرکب</button>
+</div>
+<div id="moneyEntriesPanel" class="money-panel">
+<div class="card"><h2>ثبت تراکنش</h2><p class="muted">خریدها و هزینه‌ها را به‌عنوان خرج، و پول‌های دریافتی را به‌عنوان درآمد ثبت کن.</p>
+<div class="row"><select id="moneyType" class="field"><option value="expense">خرج / خرید</option><option value="income">درآمد / واریزی</option></select><input id="moneyAmount" type="text" inputmode="decimal" class="field" placeholder="مبلغ را به فارسی یا انگلیسی وارد کن"></div>
+<input id="moneyTitle" class="field" placeholder="برای چه چیزی؟ مثلاً خرید روزانه یا حقوق">
+<div class="row"><input id="moneyDate" type="text" class="field jalali-date" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۱"><button class="btn" onclick="addMoneyEntry()">ثبت تراکنش</button></div>
+<p class="muted">مبلغ‌ها با واحد پول دلخواه خودت ثبت می‌شوند؛ فقط همه تراکنش‌ها را با یک واحد وارد کن.</p></div>
+<div class="card"><h2>خلاصه دخل‌وخرج</h2><div class="summary-grid"><div class="summary-box"><b id="moneyIncome">۰</b><span>مجموع درآمد</span></div><div class="summary-box"><b id="moneyExpense">۰</b><span>مجموع هزینه</span></div><div class="summary-box"><b id="moneyBalance">۰</b><span>مانده</span></div></div><p class="muted" id="moneyTodaySummary"></p></div>
+<div class="card"><h2>تراکنش‌های اخیر</h2><div id="moneyEntries"></div></div>
+
+</div>
+<div id="moneyCompoundPanel" class="money-panel" hidden>
 <div class="card compound-card">
 <h2>سود مرکب و گام‌تیک</h2>
 <p class="muted">سرمایه اولیه، درصد سود هر گام و تعداد گام‌ها را وارد کن. بعد از تحقق سود هر مرحله، تیک آن را بزن تا پیشرفتت ثبت شود.</p>
@@ -77,13 +98,8 @@ button,input,textarea,select{font-family:'Vazirmatn',Tahoma,sans-serif}
 </div>
 <div id="compoundOutput"><div class="empty">برای ساخت جدول سود مرکب، سه مقدار بالا را وارد و محاسبه را بزن.</div></div>
 </div>
-<div class="card"><h2>ثبت تراکنش</h2><p class="muted">خریدها و هزینه‌ها را به‌عنوان خرج، و پول‌های دریافتی را به‌عنوان درآمد ثبت کن.</p>
-<div class="row"><select id="moneyType" class="field"><option value="expense">خرج / خرید</option><option value="income">درآمد / واریزی</option></select><input id="moneyAmount" type="text" inputmode="decimal" class="field" placeholder="مبلغ را به فارسی یا انگلیسی وارد کن"></div>
-<input id="moneyTitle" class="field" placeholder="برای چه چیزی؟ مثلاً خرید روزانه یا حقوق">
-<div class="row"><input id="moneyDate" type="text" class="field jalali-date" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۱"><button class="btn" onclick="addMoneyEntry()">ثبت تراکنش</button></div>
-<p class="muted">مبلغ‌ها با واحد پول دلخواه خودت ثبت می‌شوند؛ فقط همه تراکنش‌ها را با یک واحد وارد کن.</p></div>
-<div class="card"><h2>خلاصه دخل‌وخرج</h2><div class="summary-grid"><div class="summary-box"><b id="moneyIncome">۰</b><span>مجموع درآمد</span></div><div class="summary-box"><b id="moneyExpense">۰</b><span>مجموع هزینه</span></div><div class="summary-box"><b id="moneyBalance">۰</b><span>مانده</span></div></div><p class="muted" id="moneyTodaySummary"></p></div>
-<div class="card"><h2>تراکنش‌های اخیر</h2><div id="moneyEntries"></div></div>
+
+</div>
 </section>
 <section id="reportsView" class="view"><div class="card"><h2>گزارش‌های مسیر من</h2><p class="muted">بازه و بخشی را که می‌خواهی بررسی کنی انتخاب کن.</p><label>بازه گزارش</label><select id="reportPeriod" class="field"><option value="day">روزانه</option><option value="week">هفتگی</option><option value="month">ماهانه</option></select><label>تاریخ مبنا</label><input id="reportDate" type="text" class="field jalali-date" inputmode="numeric" placeholder="۱۴۰۵/۰۹/۲۱"><label>بخش موردنظر</label><select id="reportSection" class="field"><option value="all">نمای کلی همه بخش‌ها</option><option value="tasks">کارها</option><option value="goals">هدف‌ها</option><option value="habits">عادت‌ها</option><option value="time">مدیریت زمان</option><option value="money">دخل‌وخرج</option><option value="journal">یادداشت روزانه</option></select><button class="btn" onclick="generateReport()">نمایش گزارش</button></div><div class="card"><h2 id="reportTitle">گزارش شما</h2><div id="reportOutput" class="empty">برای دیدن گزارش، بازه و بخش موردنظرت را انتخاب کن.</div></div></section><section id="ideasView" class="view"><div class="card"><h2>ثبت ایده‌های جدید و لحظه‌ای</h2><p class="muted">هر فکری که به ذهنت رسید همین‌جا ثبت کن؛ لازم نیست کامل یا آماده اجرا باشد.</p><label for="ideaTitle">عنوان کوتاه ایده</label><input id="ideaTitle" class="field" placeholder="مثلاً یک راه تازه برای..."><label for="ideaText">شرح ایده</label><textarea id="ideaText" class="field note" placeholder="ایده‌ات را همین‌طور که به ذهنت رسیده بنویس..."></textarea><button class="btn" onclick="addIdea()">+ ثبت ایده</button></div><div class="card"><h2>دفتر ایده‌ها</h2><div id="ideasList"></div></div></section><section id="journalView" class="view"><div class="card"><h2>دفتر شخصی</h2><p class="muted">یادداشت روزانه، ایده‌ها و شروع دوباره را از اینجا باز کن.</p><div class="actions"><button class="btn secondary" onclick="showTab('ideasView')">دفتر ایده‌ها</button><button class="btn secondary" onclick="showTab('mindView')">انگیزه و شروع</button><button class="btn secondary" onclick="showTab('settingsView')">پشتیبان‌گیری و تنظیمات</button></div></div><div class="card"><h2>ثبت حال و روز</h2><label>امروز چه حالی داری؟</label><select id="mood" class="field"><option>😊 خوب</option><option>😐 معمولی</option><option>😔 خسته</option><option>😟 مضطرب</option><option>🤩 پرانرژی</option></select><label>چه چیزی امروز خوب پیش رفت؟</label><textarea id="journalGood" class="field note"></textarea><label>فردا دوست داری چه کاری انجام بدهی؟</label><textarea id="journalNext" class="field note"></textarea><button class="btn" onclick="saveJournal()">ذخیره نوشته امروز</button></div><div class="card"><h2>نوشته‌های قبلی</h2><div id="journalList"></div></div></section>
 
@@ -172,6 +188,15 @@ function updateMindProgress(){let n=document.querySelectorAll('#startChecklist i
 function resetMind(){document.querySelectorAll('#mindView input[type=checkbox]').forEach(x=>x.checked=false);document.getElementById('tinyStep').value='';saveMind()}
 function todayKey(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showMoneyTab(which){
+ const entries=which!=='compound';
+ document.getElementById('moneyEntriesPanel').hidden=!entries;
+ document.getElementById('moneyCompoundPanel').hidden=entries;
+ document.getElementById('moneyTabEntries').classList.toggle('active',entries);
+ document.getElementById('moneyTabCompound').classList.toggle('active',!entries);
+ document.getElementById('moneyTabEntries').setAttribute('aria-selected',String(entries));
+ document.getElementById('moneyTabCompound').setAttribute('aria-selected',String(!entries));
+}
 function showTab(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id||(['goalsView','habitsView'].includes(id)&&x.dataset.tab==='tasksView')||(id==='focusView'&&x.dataset.tab==='timeView')||(['ideasView','mindView','settingsView'].includes(id)&&x.dataset.tab==='journalView')));window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 function addTask(){let v=document.getElementById('taskInput').value.trim(),dateEl=document.getElementById('taskDate'),due=dateValue('taskDate');if(!v){alert('عنوان کار را وارد کن.');return}if(!due){dateEl.setCustomValidity('تاریخ شمسی معتبر وارد کن.');dateEl.reportValidity();return}db.tasks.push({id:Date.now(),text:v,priority:document.getElementById('taskPriority').value,done:false,date:due,created:todayKey(),completedAt:null,goalId:Number(document.getElementById('taskGoal').value)||null});document.getElementById('taskInput').value='';dateEl.value=toJalali(todayKey());save()}
