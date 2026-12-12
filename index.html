@@ -196,7 +196,7 @@ if(section==='all'||section==='money'){let a=(db.moneyEntries||[]).filter(x=>wit
 if(section==='all'||section==='journal'){let a=Object.keys(db.journal||{}).filter(within);if(section==='journal'||a.length)add('روزهای دارای یادداشت',formatAmount(a.length))}
 out.innerHTML=rows.length?rows.join(''):'<div class="empty">در این بازه برای این بخش اطلاعاتی ثبت نشده است.</div>'}
 function drawClock(){document.getElementById('clock').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
-function persistTimer(){try{localStorage.setItem('masireman-focus',JSON.stringify({remaining,endsAt:timer?Date.now()+remaining*1000:null}))}catch(e){}}
+function persistTimer(){try{localStorage.setItem('masireman-focus',JSON.stringify({remaining,endsAt:timer?timerEndsAt:null}))}catch(e){}}
 function startTimer(){if(timer)return;if(!timerEndsAt)timerEndsAt=Date.now()+remaining*1000;document.getElementById('timerStatus').textContent='در حال تمرکز...';persistTimer();timer=setInterval(()=>{remaining=Math.max(0,Math.ceil((timerEndsAt-Date.now())/1000));drawClock();if(remaining%5===0||remaining===0)persistTimer();if(remaining<=0){pauseTimer();remaining=0;drawClock();document.getElementById('timerStatus').textContent='آفرین! زمان تمرکز تمام شد.';if(navigator.vibrate)navigator.vibrate([200,100,200])}},1000)}
 function pauseTimer(){if(timer){remaining=Math.max(0,Math.ceil((timerEndsAt-Date.now())/1000));clearInterval(timer);timer=null}timerEndsAt=null;persistTimer();document.getElementById('timerStatus').textContent='موقتاً متوقف شد.'}
 function resetTimer(){pauseTimer();remaining=1500;timerEndsAt=null;persistTimer();drawClock();document.getElementById('timerStatus').textContent='آماده‌ای؟ یک کار را انتخاب کن.'}
