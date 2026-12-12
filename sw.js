@@ -1,5 +1,5 @@
-const CACHE='masire-man-v29';
-const FILES=['./','./index.html','./manifest.json','./icon.svg','./apple-touch-icon.png'];
+const CACHE='masire-man-v30';
+const FILES=['./','./index.html','./manifest.json','./icon.svg','./apple-touch-icon.png','./7621EDBC-59C5-4679-B47C-6F5FD1149733.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('masire-man-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
